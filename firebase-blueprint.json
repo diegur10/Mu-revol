@@ -1,0 +1,287 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private metadata for a signed-in Google player account.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "CharacterRecord": {
+      "title": "CharacterRecord",
+      "description": "Cloud-persisted character state owned by a player.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "classId": {
+          "type": "string",
+          "enum": ["dk", "dw", "fe", "mg", "dl"]
+        },
+        "level": {
+          "type": "number"
+        },
+        "resets": {
+          "type": "number"
+        },
+        "zen": {
+          "type": "number"
+        },
+        "data": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "name", "classId", "level", "resets", "zen", "data", "updatedAt"]
+    },
+    "AccountVaultRecord": {
+      "title": "AccountVaultRecord",
+      "description": "Cloud-persisted shared vault for a signed-in account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "zen": {
+          "type": "number"
+        },
+        "items": {
+          "type": "array"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "zen", "items", "updatedAt"]
+    },
+    "AuctionListing": {
+      "title": "AuctionListing",
+      "description": "Active or settled item listing on the WoW-style Auction House. Contains no PII.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sellerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "sellerClassId": {
+          "type": "string",
+          "enum": ["dk", "dw", "fe", "mg", "dl"]
+        },
+        "item": {
+          "type": "object"
+        },
+        "itemName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "itemSlot": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "itemRarity": {
+          "type": "string",
+          "enum": ["normal", "excellent", "ancient"]
+        },
+        "itemLevel": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["zen", "bless", "soul", "chaos", "life"]
+        },
+        "price": {
+          "type": "number"
+        },
+        "depositZen": {
+          "type": "number"
+        },
+        "durationHours": {
+          "type": "number",
+          "enum": [12, 24, 48]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "sold", "cancelled", "expired"]
+        },
+        "buyerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "buyerName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAtMs": {
+          "type": "number"
+        },
+        "soldAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "sellerUid",
+        "sellerName",
+        "sellerClassId",
+        "item",
+        "itemName",
+        "itemSlot",
+        "itemRarity",
+        "itemLevel",
+        "currency",
+        "price",
+        "depositZen",
+        "durationHours",
+        "status",
+        "createdAt",
+        "expiresAtMs"
+      ]
+    },
+    "MailMessage": {
+      "title": "MailMessage",
+      "description": "Mailbox entry for auction purchases, sale payouts, and returned expired/cancelled listings.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "recipientUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "auctionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["purchase", "sale_payout", "return_cancelled", "return_expired"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "item": {
+          "type": "object"
+        },
+        "payoutCurrency": {
+          "type": "string",
+          "enum": ["zen", "bless", "soul", "chaos", "life"]
+        },
+        "payoutAmount": {
+          "type": "number"
+        },
+        "refundDepositZen": {
+          "type": "number"
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAtMs": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "recipientUid",
+        "auctionId",
+        "kind",
+        "title",
+        "body",
+        "claimed",
+        "createdAt",
+        "expiresAtMs"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private metadata for each authenticated Google user account."
+    },
+    "/users/{userId}/characters/{charId}": {
+      "schema": { "$ref": "#/entities/CharacterRecord" },
+      "description": "Cloud-saved characters belonging strictly to the owning Google account."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/AccountVaultRecord" },
+      "description": "Shared account vault persisted securely per Google user."
+    },
+    "/auctions/{auctionId}": {
+      "schema": { "$ref": "#/entities/AuctionListing" },
+      "description": "Cross-player Auction House listings (Zen or Jewel buyout, zero PII)."
+    },
+    "/mailboxes/{userId}/messages/{mailId}": {
+      "schema": { "$ref": "#/entities/MailMessage" },
+      "description": "Player mailbox storing bought items, sale payouts, and expired/cancelled returns."
+    }
+  }
+}

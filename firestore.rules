@@ -1,0 +1,312 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== PRIMITIVE HELPERS ====================
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    function isValidClassId(c) {
+      return c in ['dk', 'dw', 'fe', 'mg', 'dl'];
+    }
+    function isValidCurrency(c) {
+      return c in ['zen', 'bless', 'soul', 'chaos', 'life'];
+    }
+    function isValidRarity(r) {
+      return r in ['normal', 'excellent', 'ancient'];
+    }
+    function isValidAuctionStatus(s) {
+      return s in ['active', 'sold', 'cancelled', 'expired'];
+    }
+    function isValidMailKind(k) {
+      return k in ['purchase', 'sale_payout', 'return_cancelled', 'return_expired'];
+    }
+    function isValidItemMap(it) {
+      return it is map
+        && it.keys().hasAll(['id', 'name', 'slot', 'level', 'rarity'])
+        && it.id is string && it.id.size() >= 1 && it.id.size() <= 128
+        && it.name is string && it.name.size() >= 1 && it.name.size() <= 80
+        && it.slot is string && it.slot.size() >= 1 && it.slot.size() <= 24
+        && it.level is number && it.level >= 0 && it.level <= 20
+        && isValidRarity(it.rarity);
+    }
+
+    // ==================== VALIDATION BLUEPRINTS ====================
+    function isValidUserAccount(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCharacterRecord(data, userId, charId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'classId', 'level', 'resets', 'zen', 'data', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'name', 'classId', 'level', 'resets', 'zen', 'data', 'updatedAt'])
+        && data.id == charId
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 40
+        && isValidClassId(data.classId)
+        && data.level is number && data.level >= 1 && data.level <= 1000
+        && data.resets is number && data.resets >= 0 && data.resets <= 10000
+        && data.zen is number && data.zen >= 0 && data.zen <= 2000000000
+        && data.data is map
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidVaultRecord(data, userId) {
+      return data.keys().hasAll(['ownerId', 'zen', 'items', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'zen', 'items', 'updatedAt'])
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.zen is number && data.zen >= 0 && data.zen <= 2000000000
+        && data.items is list && data.items.size() <= 80
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuctionListing(data, auctionId) {
+      return data.keys().hasAll([
+          'id', 'sellerUid', 'sellerName', 'sellerClassId',
+          'item', 'itemName', 'itemSlot', 'itemRarity', 'itemLevel',
+          'currency', 'price', 'depositZen', 'durationHours',
+          'status', 'createdAt', 'expiresAtMs'
+        ])
+        && data.keys().hasOnly([
+          'id', 'sellerUid', 'sellerName', 'sellerClassId',
+          'item', 'itemName', 'itemSlot', 'itemRarity', 'itemLevel',
+          'currency', 'price', 'depositZen', 'durationHours',
+          'status', 'createdAt', 'expiresAtMs',
+          'buyerUid', 'buyerName', 'soldAt'
+        ])
+        && data.id == auctionId
+        && isValidId(data.sellerUid)
+        && data.sellerName is string && data.sellerName.size() >= 1 && data.sellerName.size() <= 40
+        && isValidClassId(data.sellerClassId)
+        && isValidItemMap(data.item)
+        && data.itemName is string && data.itemName.size() >= 1 && data.itemName.size() <= 80
+        && data.itemSlot is string && data.itemSlot.size() >= 1 && data.itemSlot.size() <= 24
+        && isValidRarity(data.itemRarity)
+        && data.itemLevel is number && data.itemLevel >= 0 && data.itemLevel <= 20
+        && isValidCurrency(data.currency)
+        && data.price is number && data.price >= 1 && data.price <= 2000000000
+        && data.depositZen is number && data.depositZen >= 0 && data.depositZen <= 5000000
+        && data.durationHours in [12, 24, 48]
+        && isValidAuctionStatus(data.status)
+        && data.createdAt is timestamp
+        && data.expiresAtMs is number && data.expiresAtMs > 0
+        && (!('buyerUid' in data) || isValidId(data.buyerUid))
+        && (!('buyerName' in data) || (data.buyerName is string && data.buyerName.size() >= 1 && data.buyerName.size() <= 40))
+        && (!('soldAt' in data) || data.soldAt is timestamp);
+    }
+
+    function isValidMailMessage(data, recipientId, mailId) {
+      return data.keys().hasAll([
+          'id', 'recipientUid', 'auctionId', 'kind',
+          'title', 'body', 'claimed', 'createdAt', 'expiresAtMs'
+        ])
+        && data.keys().hasOnly([
+          'id', 'recipientUid', 'auctionId', 'kind',
+          'title', 'body', 'item', 'payoutCurrency', 'payoutAmount',
+          'refundDepositZen', 'claimed', 'createdAt', 'expiresAtMs'
+        ])
+        && data.id == mailId
+        && data.recipientUid == recipientId
+        && isValidId(data.auctionId)
+        && isValidMailKind(data.kind)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 80
+        && data.body is string && data.body.size() <= 240
+        && data.claimed is bool
+        && data.createdAt is timestamp
+        && data.expiresAtMs is number && data.expiresAtMs > 0
+        && (!('item' in data) || isValidItemMap(data.item))
+        && (!('payoutCurrency' in data) || isValidCurrency(data.payoutCurrency))
+        && (!('payoutAmount' in data) || (data.payoutAmount is number && data.payoutAmount >= 0 && data.payoutAmount <= 2000000000))
+        && (!('refundDepositZen' in data) || (data.refundDepositZen is number && data.refundDepositZen >= 0 && data.refundDepositZen <= 5000000));
+    }
+
+    // ==================== USERS & CLOUD SAVES ====================
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow create: if isValidId(userId) && isOwner(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) && isOwner(userId)
+        && isValidUserAccount(incoming(), userId)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+
+      match /characters/{charId} {
+        allow get: if isValidId(userId) && isValidId(charId) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(charId) && isOwner(userId)
+          && isValidCharacterRecord(incoming(), userId, charId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && isValidId(charId) && isOwner(userId)
+          && isValidCharacterRecord(incoming(), userId, charId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time;
+        allow delete: if isValidId(userId) && isValidId(charId) && isOwner(userId);
+      }
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'vault' && isOwner(userId);
+        allow create: if isValidId(userId) && docId == 'vault' && isOwner(userId)
+          && isValidVaultRecord(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId) && docId == 'vault' && isOwner(userId)
+          && isValidVaultRecord(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().updatedAt == request.time;
+      }
+    }
+
+    // ==================== AUCTION HOUSE (NO PII) ====================
+    match /auctions/{auctionId} {
+      allow get: if isValidId(auctionId) && isSignedIn()
+        && (existing().status == 'active' || existing().sellerUid == request.auth.uid || existing().buyerUid == request.auth.uid);
+      allow list: if isSignedIn()
+        && (resource.data.status == 'active' || resource.data.sellerUid == request.auth.uid);
+
+      allow create: if isValidId(auctionId) && isSignedIn()
+        && isValidAuctionListing(incoming(), auctionId)
+        && incoming().sellerUid == request.auth.uid
+        && incoming().status == 'active'
+        && incoming().createdAt == request.time
+        && !('buyerUid' in incoming())
+        && !('buyerName' in incoming())
+        && !('soldAt' in incoming());
+
+      allow update: if isValidId(auctionId) && isSignedIn()
+        && isValidAuctionListing(incoming(), auctionId)
+        // Terminal State Locking: only active listings may transition
+        && existing().status == 'active'
+        // Immutable core listing attributes
+        && incoming().id == existing().id
+        && incoming().sellerUid == existing().sellerUid
+        && incoming().sellerName == existing().sellerName
+        && incoming().sellerClassId == existing().sellerClassId
+        && incoming().item == existing().item
+        && incoming().itemName == existing().itemName
+        && incoming().itemSlot == existing().itemSlot
+        && incoming().itemRarity == existing().itemRarity
+        && incoming().itemLevel == existing().itemLevel
+        && incoming().currency == existing().currency
+        && incoming().price == existing().price
+        && incoming().depositZen == existing().depositZen
+        && incoming().durationHours == existing().durationHours
+        && incoming().createdAt == existing().createdAt
+        && incoming().expiresAtMs == existing().expiresAtMs
+        && (
+          // Action 1: Buyout by another signed-in player
+          (
+            existing().sellerUid != request.auth.uid
+            && incoming().status == 'sold'
+            && incoming().buyerUid == request.auth.uid
+            && incoming().soldAt == request.time
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'buyerUid', 'buyerName', 'soldAt'])
+          ) ||
+          // Action 2: Cancel by seller
+          (
+            existing().sellerUid == request.auth.uid
+            && incoming().status == 'cancelled'
+            && !('buyerUid' in incoming())
+            && !('buyerName' in incoming())
+            && !('soldAt' in incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+          ) ||
+          // Action 3: Expire by seller once expiresAtMs passed
+          (
+            existing().sellerUid == request.auth.uid
+            && incoming().status == 'expired'
+            && !('buyerUid' in incoming())
+            && !('buyerName' in incoming())
+            && !('soldAt' in incoming())
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+          )
+        );
+    }
+
+    // ==================== PLAYER MAILBOX (ATOMIC DELIVERY) ====================
+    match /mailboxes/{userId}/messages/{mailId} {
+      allow get: if isValidId(userId) && isValidId(mailId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.recipientUid == request.auth.uid;
+
+      // Atomicity Guarantee: Every mail MUST match an auction transitioned in the same transaction
+      allow create: if isValidId(userId) && isValidId(mailId) && isSignedIn()
+        && isValidMailMessage(incoming(), userId, mailId)
+        && incoming().claimed == false
+        && incoming().createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId))
+        && (
+          // Purchase delivery to buyer
+          (
+            incoming().kind == 'purchase'
+            && userId == request.auth.uid
+            && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.status == 'sold'
+            && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.buyerUid == request.auth.uid
+            && incoming().item == getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.item
+            && !('payoutAmount' in incoming())
+            && !('payoutCurrency' in incoming())
+          ) ||
+          // Sale payout delivery to seller (with 5% AH cut & refunded deposit)
+          (
+            incoming().kind == 'sale_payout'
+            && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.status == 'sold'
+            && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.buyerUid == request.auth.uid
+            && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.sellerUid == userId
+            && incoming().payoutCurrency == getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.currency
+            && incoming().payoutAmount <= getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.price
+            && incoming().refundDepositZen == getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.depositZen
+            && !('item' in incoming())
+          ) ||
+          // Return cancelled/expired item back to seller
+          (
+            (incoming().kind == 'return_cancelled' || incoming().kind == 'return_expired')
+            && userId == request.auth.uid
+            && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.sellerUid == request.auth.uid
+            && (
+              (incoming().kind == 'return_cancelled' && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.status == 'cancelled') ||
+              (incoming().kind == 'return_expired' && getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.status == 'expired')
+            )
+            && incoming().item == getAfter(/databases/$(database)/documents/auctions/$(incoming().auctionId)).data.item
+            && !('payoutAmount' in incoming())
+            && !('payoutCurrency' in incoming())
+          )
+        );
+
+      // Action: Mark claimed by recipient owner
+      allow update: if isValidId(userId) && isValidId(mailId) && isOwner(userId)
+        && isValidMailMessage(incoming(), userId, mailId)
+        && existing().claimed == false
+        && incoming().claimed == true
+        && incoming().diff(existing()).affectedKeys().hasOnly(['claimed']);
+
+      // Recipient may delete already-claimed mail to free up mailbox spaces
+      allow delete: if isValidId(userId) && isValidId(mailId) && isOwner(userId)
+        && existing().claimed == true;
+    }
+  }
+}

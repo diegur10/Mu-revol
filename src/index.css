@@ -1,0 +1,447 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-pixel: 'Pixelify Sans', monospace;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #09090d;
+    color: #ece6d8;
+    overflow-x: hidden;
+  }
+
+  .pixelated,
+  canvas.pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-panel {
+  background-color: #12121a;
+  border: 2px solid #2e2824;
+  box-shadow: inset 0 0 0 1px #1d1a18, 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+.pixel-panel-gold {
+  background-color: #141219;
+  border: 2px solid #7d5b28;
+  box-shadow: inset 0 0 0 1px #312515, 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+.pixel-btn {
+  border: 2px solid #59462b;
+  background: linear-gradient(180deg, #27221d 0%, #171412 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 224, 160, 0.16);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), border-color 120ms ease, background 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  border-color: #c29345;
+  background: linear-gradient(180deg, #352b22 0%, #1f1a15 100%);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Custom thin dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3128;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b5435;
+}
+
+@keyframes mu-notice-blink {
+  0%,
+  100% {
+    opacity: 1;
+    color: #fde047;
+    text-shadow:
+      -1px -1px 0 #000000,
+      1px -1px 0 #000000,
+      -1px 1px 0 #000000,
+      1px 1px 0 #000000,
+      0 2px 4px rgba(0, 0, 0, 0.95),
+      0 0 10px rgba(250, 204, 21, 0.55);
+  }
+  50% {
+    opacity: 0.35;
+    color: #f59e0b;
+    text-shadow:
+      -1px -1px 0 #000000,
+      1px -1px 0 #000000,
+      -1px 1px 0 #000000,
+      1px 1px 0 #000000,
+      0 2px 3px rgba(0, 0, 0, 0.9);
+  }
+}
+
+.mu-notice-blink {
+  animation: mu-notice-blink 0.65s ease-in-out infinite;
+}
+
+/* Fullscreen / maximized mode (works with native Fullscreen API and iOS fallback) */
+html.mu-expanded,
+html.mu-expanded body,
+html.mu-expanded #root {
+  height: 100dvh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  background-color: #09090d;
+  overflow: hidden;
+}
+
+html.mu-expanded .mu-game-shell {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 40;
+}
+
+html.mu-expanded .mu-title-shell {
+  min-height: 100dvh;
+  height: 100dvh;
+  overflow-y: auto;
+}
+
+/* Mu Revol animated loading screen */
+.mu-load-backdrop {
+  background: radial-gradient(circle at 50% 48%, #0d1630 0%, #04060c 72%);
+}
+
+.mu-logo-stage {
+  position: relative;
+  width: min(390px, 82vw);
+  height: min(390px, 82vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mu-border-aura {
+  position: absolute;
+  width: 92.4%;
+  height: 92.4%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0) 0deg,
+    rgba(56, 189, 248, 0.55) 45deg,
+    rgba(250, 204, 21, 0.85) 85deg,
+    rgba(255, 255, 255, 0.95) 95deg,
+    rgba(56, 189, 248, 0.4) 130deg,
+    rgba(56, 189, 248, 0) 200deg,
+    rgba(245, 158, 11, 0.35) 275deg,
+    rgba(56, 189, 248, 0) 360deg
+  );
+  filter: blur(8px);
+  animation: mu-load-spin-cw 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.mu-border-aura::after {
+  content: "";
+  position: absolute;
+  inset: 3.6%;
+  border-radius: 50%;
+  background: #04060c;
+}
+
+.mu-loading-svg {
+  position: absolute;
+  width: 96.2%;
+  height: 96.2%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mu-track-ticks {
+  fill: none;
+  stroke: rgba(96, 165, 250, 0.22);
+  stroke-width: 3;
+  stroke-dasharray: 4 8;
+}
+
+.mu-loading-arc-primary {
+  fill: none;
+  stroke: url(#arcGoldCyan);
+  stroke-width: 4.5;
+  stroke-linecap: butt;
+  stroke-dasharray: 180 960;
+  transform-origin: 202px 202px;
+  animation: mu-load-spin-cw 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+}
+
+.mu-loading-arc-secondary {
+  fill: none;
+  stroke: url(#arcAmber);
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-dasharray: 85 1055;
+  transform-origin: 202px 202px;
+  animation: mu-load-spin-ccw 3.6s linear infinite;
+  filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.85));
+}
+
+.mu-emblem-wrap {
+  position: relative;
+  width: 88.6%;
+  height: 88.6%;
+  border-radius: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: mu-load-emblem-breathe 3s ease-in-out infinite;
+}
+
+.mu-emblem-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  image-rendering: pixelated;
+  mix-blend-mode: lighten;
+  display: block;
+}
+
+.mu-spark-orbit {
+  position: absolute;
+  width: 94.3%;
+  height: 94.3%;
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.mu-spark-orbit.fast {
+  animation: mu-load-spin-cw 2.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+.mu-spark-orbit.slow {
+  animation: mu-load-spin-ccw 5s linear infinite;
+}
+
+.mu-pixel-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px #38bdf8,
+    0 0 10px 3px rgba(56, 189, 248, 0.95);
+  image-rendering: pixelated;
+}
+
+.mu-pixel-spark.gold {
+  width: 6px;
+  height: 6px;
+  background: #fef08a;
+  box-shadow:
+    0 0 0 2px #f59e0b,
+    0 0 8px 2px rgba(245, 158, 11, 0.9);
+}
+
+.mu-spark-top {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: mu-load-spark-pulse-x 1.2s steps(4) infinite;
+}
+
+.mu-spark-bottom {
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: mu-load-spark-pulse-x 1.6s steps(4) infinite 0.4s;
+}
+
+.mu-spark-left {
+  left: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+  animation: mu-load-spark-pulse-y 1.4s steps(4) infinite 0.7s;
+}
+
+@keyframes mu-load-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mu-load-spin-ccw {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes mu-load-emblem-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.25)) drop-shadow(0 0 4px rgba(250, 204, 21, 0.25));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.48)) drop-shadow(0 0 8px rgba(250, 204, 21, 0.45));
+  }
+}
+
+@keyframes mu-load-spark-pulse-x {
+  0%, 100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  50% { opacity: 0.45; transform: translate(-50%, 0) scale(0.75); }
+}
+
+@keyframes mu-load-spark-pulse-y {
+  0%, 100% { opacity: 1; transform: translate(0, -50%) scale(1); }
+  50% { opacity: 0.45; transform: translate(0, -50%) scale(0.75); }
+}
+
+/* MU Revol Kings — Character Selection Design System */
+@theme {
+  --color-mrk-accent: #F2BF50;
+  --color-mrk-dk: #FF5449;
+  --color-mrk-elf: #4ADE80;
+  --color-mrk-dw: #80ACF5;
+  --color-mrk-mg: #F97316;
+  --color-mrk-dl: #C084FC;
+
+  --color-mrk-primary: #F2BF50;
+  --color-mrk-on-primary: #402D00;
+  --color-mrk-primary-container: #C99A2E;
+  --color-mrk-on-primary-container: #4A3400;
+  --color-mrk-secondary: #DFC38F;
+  --color-mrk-on-secondary: #3F2E07;
+  --color-mrk-secondary-container: #59461E;
+  --color-mrk-on-secondary-container: #D0B582;
+  --color-mrk-tertiary: #A9C7FF;
+  --color-mrk-on-tertiary: #003063;
+  --color-mrk-error: #FFB4AB;
+  --color-mrk-on-error: #690005;
+  --color-mrk-error-container: #93000A;
+  --color-mrk-on-error-container: #FFDAD6;
+  --color-mrk-bg: #17130C;
+  --color-mrk-surface: #17130C;
+  --color-mrk-surface-low: #1F1B13;
+  --color-mrk-surface-mid: #231F17;
+  --color-mrk-surface-high: #2E2921;
+  --color-mrk-on-surface: #EBE1D5;
+  --color-mrk-on-surface-variant: #D2C5B0;
+  --color-mrk-outline: #9B8F7C;
+  --color-mrk-outline-variant: #4F4636;
+
+  --font-mrk-display: "Press Start 2P", monospace;
+  --font-mrk-title: "Silkscreen", monospace;
+  --font-mrk-body: "Silkscreen", monospace;
+  --font-mrk-label: "Press Start 2P", monospace;
+  --font-mrk-mono: "VT323", monospace;
+}
+
+.mrk-text-shadow {
+  text-shadow: 0 3px 0 #110E07, 2px 0 0 #110E07, -2px 0 0 #110E07, 0 -2px 0 #110E07;
+}
+
+.mrk-bevel {
+  box-shadow: inset 0 2px 0 rgba(255, 222, 162, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+}
+
+.mrk-camera-stage {
+  transition: transform 350ms cubic-bezier(0.2, 0, 0, 1);
+  transform-origin: center center;
+}
+
+@keyframes mrk-float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.mrk-rune-float {
+  animation: mrk-float-slow 2.6s steps(4, end) infinite;
+}
+
+/* Exact 1376x768 sanctuary stone pedestal top-surface centers (aligned on all viewports) */
+.mrk-slot-dk  { left: 27.6%; top: 57.9%; }
+.mrk-slot-elf { left: 37.8%; top: 53.3%; }
+.mrk-slot-dw  { left: 50.0%; top: 51.8%; }
+.mrk-slot-mg  { left: 62.2%; top: 53.3%; }
+.mrk-slot-dl  { left: 72.4%; top: 57.9%; }
+
+@keyframes mrk-prompt-float {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes mrk-prompt-glow {
+  0%, 100% {
+    color: #F2BF50;
+    text-shadow:
+      0 2px 0 #110E07,
+      2px 0 0 #110E07,
+      -2px 0 0 #110E07,
+      0 -2px 0 #110E07,
+      0 0 8px rgba(242, 191, 80, 0.35);
+  }
+  50% {
+    color: #FFF0B3;
+    text-shadow:
+      0 2px 0 #110E07,
+      2px 0 0 #110E07,
+      -2px 0 0 #110E07,
+      0 -2px 0 #110E07,
+      0 0 14px rgba(242, 191, 80, 0.9),
+      0 0 24px rgba(242, 191, 80, 0.45);
+  }
+}
+
+@keyframes mrk-prompt-diamond {
+  0%, 100% {
+    transform: rotate(45deg) scale(0.8);
+    opacity: 0.55;
+  }
+  50% {
+    transform: rotate(45deg) scale(1.2);
+    opacity: 1;
+  }
+}
+
+.mrk-select-prompt {
+  animation: mrk-prompt-float 2.2s ease-in-out infinite;
+}
+
+.mrk-select-prompt-text {
+  animation: mrk-prompt-glow 2.2s ease-in-out infinite;
+}
+
+.mrk-select-prompt-diamond {
+  animation: mrk-prompt-diamond 1.4s steps(3, end) infinite;
+}

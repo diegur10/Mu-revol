@@ -1,0 +1,773 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MU REVOL KINGS — Character Detail &amp; Stats</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F2BF50',
+        'class-dk': '#FF5449',
+        'class-elf': '#4ADE80',
+        'class-dw': '#80ACF5',
+        'class-mg': '#F97316',
+        'class-dl': '#C084FC',
+        'light-primary': '#7A5900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C99A2E',
+        'light-on-primary-container': '#4A3400',
+        'light-secondary': '#705B31',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCDFA9',
+        'light-on-secondary-container': '#776136',
+        'light-tertiary': '#2E5EA2',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#76A2EA',
+        'light-on-tertiary-container': '#003770',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#1F1B13',
+        'light-surface': '#FFF8F2',
+        'light-surface-container-low': '#FCF2E5',
+        'light-surface-container': '#F6ECE0',
+        'light-surface-container-high': '#F1E7DA',
+        'light-on-surface': '#1F1B13',
+        'light-on-surface-variant': '#4F4636',
+        'light-outline': '#817664',
+        'light-outline-variant': '#D2C5B0',
+        'dark-primary': '#F2BF50',
+        'dark-on-primary': '#402D00',
+        'dark-primary-container': '#C99A2E',
+        'dark-on-primary-container': '#4A3400',
+        'dark-secondary': '#DFC38F',
+        'dark-on-secondary': '#3F2E07',
+        'dark-secondary-container': '#59461E',
+        'dark-on-secondary-container': '#D0B582',
+        'dark-tertiary': '#A9C7FF',
+        'dark-on-tertiary': '#003063',
+        'dark-tertiary-container': '#76A2EA',
+        'dark-on-tertiary-container': '#003770',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130C',
+        'dark-on-background': '#EBE1D5',
+        'dark-surface': '#17130C',
+        'dark-surface-container-low': '#1F1B13',
+        'dark-surface-container': '#231F17',
+        'dark-surface-container-high': '#2E2921',
+        'dark-on-surface': '#EBE1D5',
+        'dark-on-surface-variant': '#D2C5B0',
+        'dark-outline': '#9B8F7C',
+        'dark-outline-variant': '#4F4636',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Silkscreen"', 'sans-serif'],
+        'body': ['"Silkscreen"', 'sans-serif'],
+        'label': ['"Press Start 2P"', 'sans-serif'],
+        'mono': ['"VT323"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-md': ['20px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .pixel-text-shadow {
+      text-shadow: 0 3px 0 #110E07, 2px 0 0 #110E07, -2px 0 0 #110E07, 0 -2px 0 #110E07;
+    }
+    .pixel-bevel {
+      box-shadow: inset 0 2px 0 rgba(255, 222, 162, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-center p-0 md:p-gutter-md select-none overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Main Responsive Viewport: Vertical on Mobile, 16:9 Widescreen on PC -->
+  <main class="relative w-full min-h-[1024px] md:min-h-0 md:max-w-7xl md:aspect-video bg-dark-surface md:border-2 border-dark-outline-variant md:rounded-sm overflow-hidden pixel-bevel flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sanctuary Backdrop + Scrim -->
+    <div class="absolute inset-0 pointer-events-none">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBT8yzEzzb9q9hA6bYo0dhGETkMrxRe4bqgsconFhF9degLjg0rrqolPVnMGzYEhbUhEoSjVMmXNprD-nveUY8J8dXDJmXe3b_RZtYsmNk0dNJAea8dtWSHW-O5n32VdyX2S_mio2U-lSh7k-lZ9DOewuTFGlK2jBbu22irFj1sX8zQ3HHY_wwMUr_edqQlCWSS0i-kZ7tbtt8YjlgkXqMY6-Sl8CBKcbNzVG7LNLkOehHTfMZh6M7EqsM" alt="Ancient MU Sanctuary backdrop" class="w-full h-full object-cover object-center pixelated opacity-45">
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/90 via-dark-surface/75 to-dark-surface/95"></div>
+    </div>
+
+    <!-- TOP BAR: Back to Sanctuary + Class Switcher Tabs -->
+    <header class="relative z-20 flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm md:px-gutter-lg md:py-gutter-md border-b-2 border-dark-outline-variant bg-dark-surface-container-low/90">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../character-selection/CharacterSelection.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Sanctuary" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-surface-container text-dark-on-surface border-2 border-dark-outline-variant rounded-sm font-body text-label-sm uppercase transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent pixel-bevel">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          <span data-design-text-token="label-sm">SANCTUARY</span>
+        </a>
+
+        <h1 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary uppercase tracking-wider hidden sm:block">
+          CHARACTER DOSSIER
+        </h1>
+      </div>
+
+      <!-- 5-Class Quick Switcher -->
+      <nav aria-label="Playable Classes" class="flex items-center gap-gutter-xs">
+        <button type="button" data-class-tab="dk" class="class-tab px-gutter-sm py-gutter-xs border-2 rounded-sm font-body text-label-sm uppercase transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">DK</span>
+        </button>
+        <button type="button" data-class-tab="elf" class="class-tab px-gutter-sm py-gutter-xs border-2 rounded-sm font-body text-label-sm uppercase transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">ELF</span>
+        </button>
+        <button type="button" data-class-tab="dw" class="class-tab px-gutter-sm py-gutter-xs border-2 rounded-sm font-body text-label-sm uppercase transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">DW</span>
+        </button>
+        <button type="button" data-class-tab="mg" class="class-tab px-gutter-sm py-gutter-xs border-2 rounded-sm font-body text-label-sm uppercase transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">MG</span>
+        </button>
+        <button type="button" data-class-tab="dl" class="class-tab px-gutter-sm py-gutter-xs border-2 rounded-sm font-body text-label-sm uppercase transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-sm">DL</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- CENTER CONTENT: Hero Pedestal Showcase (Left) + Detailed Stats & Skills (Right) -->
+    <section class="relative z-20 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-md p-gutter-md lg:p-gutter-lg items-center overflow-y-auto">
+
+      <!-- LEFT COLUMN: Hero Sprite Showcase & Origin -->
+      <div class="lg:col-span-5 flex flex-col items-center text-center gap-gutter-sm">
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <span id="detail-badge-available" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary rounded-sm font-body text-label-sm uppercase">
+            <span data-design-text-token="label-sm">AVAILABLE</span>
+          </span>
+
+          <span id="detail-badge-locked" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" hidden class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-error-container text-dark-on-error-container border border-dark-error rounded-sm font-body text-label-sm uppercase">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+            <span id="detail-locked-text" data-design-text-token="label-sm">LEVEL 120 REQUIRED</span>
+          </span>
+
+          <span data-design-text-token="label-sm" id="detail-origin" class="px-gutter-sm py-gutter-xs bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant rounded-sm font-body text-label-sm uppercase">
+            REALM: LORENCIA
+          </span>
+        </div>
+
+        <!-- Large Animated Pixel Sprite -->
+        <div class="relative flex items-center justify-center py-gutter-xs">
+          <canvas id="detail-sprite" width="56" height="72" class="w-40 h-52 md:w-48 md:h-60 pixelated"></canvas>
+        </div>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <h2 id="detail-name" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-primary pixel-text-shadow uppercase">
+            DARK KNIGHT
+          </h2>
+          <p id="detail-role" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-secondary uppercase">
+            VANGUARD MELEE • HEAVY BLADE &amp; FURY
+          </p>
+          <p id="detail-lore" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant max-w-md text-pretty mt-gutter-xs">
+            A powerful medieval warrior clad in heavy metallic armor, carrying a massive broadsword wreathed in crimson and flame energy.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Base Attributes, Combat Metrics, Signature Skills & Starting Gear -->
+      <div class="lg:col-span-7 grid grid-cols-1 gap-gutter-sm">
+
+        <!-- Card 1: Base Attributes + Derived Combat Metrics -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-dark-surface-container-low/95 text-dark-on-surface border-2 border-dark-outline-variant rounded-sm p-gutter-md pixel-bevel">
+          <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary uppercase">
+              BASE ATTRIBUTES
+            </h3>
+            <span id="detail-power-rank" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums uppercase">
+              TIER I • STARTER
+            </span>
+          </header>
+
+          <!-- Stat Bars -->
+          <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-lg gap-y-gutter-sm mb-gutter-md">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Derived Combat Metrics -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-xs flex flex-col">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">MAX HP</span>
+              <span id="metric-hp" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">110</span>
+            </div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-xs flex flex-col">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">MAX MANA</span>
+              <span id="metric-mp" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">20</span>
+            </div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-xs flex flex-col">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">ATK POWER</span>
+              <span id="metric-atk" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">14–18</span>
+            </div>
+            <div class="bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-xs flex flex-col">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase">DEFENSE</span>
+              <span id="metric-def" data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">16</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Signature Skills & Starting Gear -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-dark-surface-container-low/95 text-dark-on-surface border-2 border-dark-outline-variant rounded-sm p-gutter-md pixel-bevel">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+            <div class="md:col-span-7">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary uppercase mb-gutter-sm">
+                SIGNATURE SKILLS
+              </h3>
+              <ul id="skills-list" class="flex flex-col gap-gutter-xs">
+                <!-- Populated by JS -->
+              </ul>
+            </div>
+
+            <div class="md:col-span-5 border-t md:border-t-0 md:border-l border-dark-outline-variant pt-gutter-sm md:pt-0 md:pl-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-primary uppercase mb-gutter-sm">
+                  STARTING GEAR
+                </h3>
+                <ul id="gear-list" class="flex flex-col gap-gutter-xs">
+                  <!-- Populated by JS -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- BOTTOM ACTION BAR: Character Name Input + Create Character CTA -->
+    <footer class="relative z-20 px-gutter-md py-gutter-sm md:px-gutter-lg md:py-gutter-md border-t-2 border-dark-outline-variant bg-dark-surface-container-low/95 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+
+      <!-- Character Name Input + Randomize -->
+      <div class="flex items-center gap-gutter-xs w-full sm:w-auto">
+        <label for="char-name-input" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface-variant uppercase whitespace-nowrap">
+          HERO NAME:
+        </label>
+        <input id="char-name-input" type="text" maxlength="12" value="KRONOS" placeholder="ENTER NAME" class="w-full sm:w-44 px-gutter-sm py-gutter-xs bg-dark-surface-container border-2 border-dark-outline-variant rounded-sm font-body text-body-md text-dark-on-surface uppercase focus:border-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+        <button id="btn-random-name" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Randomize Hero Name" class="inline-flex items-center justify-center p-gutter-xs bg-dark-surface-container text-dark-on-surface border-2 border-dark-outline-variant rounded-sm hover:border-dark-primary hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+          <span class="material-symbols-outlined text-title-md">casino</span>
+        </button>
+      </div>
+
+      <!-- Primary Create Character CTA -->
+      <button id="btn-create-detail" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm md:py-gutter-md bg-dark-primary text-dark-on-primary border-2 border-accent rounded-sm font-label text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:brightness-110 active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent pixel-bevel">
+        <span id="btn-create-icon" class="material-symbols-outlined" aria-hidden="true">swords</span>
+        <span id="btn-create-label" data-design-text-token="label-lg">CREATE CHARACTER</span>
+      </button>
+
+    </footer>
+
+    <!-- Realm Entry Feedback Banner -->
+    <div id="detail-toast" role="status" hidden class="absolute top-20 left-1/2 -translate-x-1/2 z-30 px-gutter-lg py-gutter-sm bg-dark-surface-container-high border-2 border-dark-primary rounded-sm pixel-bevel flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">auto_awesome</span>
+      <span id="detail-toast-text" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface uppercase">
+        HERO CREATED
+      </span>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const HEROES = {
+        dk: {
+          id: 'dk',
+          name: 'DARK KNIGHT',
+          origin: 'REALM: LORENCIA',
+          role: 'VANGUARD MELEE • HEAVY BLADE & FURY',
+          tier: 'TIER I • STARTER',
+          lore: 'A powerful medieval warrior clad in heavy metallic armor, carrying a massive broadsword wreathed in crimson and flame energy.',
+          locked: false,
+          auraColor: '#FF5449',
+          auraSecondary: '#F97316',
+          stats: [
+            { key: 'STR', label: 'STRENGTH', val: 28, max: 40 },
+            { key: 'AGI', label: 'AGILITY', val: 20, max: 40 },
+            { key: 'VIT', label: 'VITALITY', val: 25, max: 40 },
+            { key: 'ENE', label: 'ENERGY', val: 10, max: 40 }
+          ],
+          metrics: { hp: '110', mp: '20', atk: '14–18', def: '16' },
+          skills: [
+            { icon: 'cyclone', name: 'TWISTING SLASH', desc: 'Spinning cleave striking all nearby foes.' },
+            { icon: 'bolt', name: 'DEATH STAB', desc: 'Piercing thrust channeled with crimson aura.' },
+            { icon: 'local_fire_department', name: 'RAGEFUL BLOW', desc: 'Ground-shattering heavy blade slam.' }
+          ],
+          gear: [
+            'GREAT DRAGON SWORD',
+            'BRASS PLATE ARMOR',
+            'CRIMSON WAR CLOAK'
+          ]
+        },
+        elf: {
+          id: 'elf',
+          name: 'FAIRY ELF',
+          origin: 'REALM: NORIA',
+          role: 'RANGED MARKSMAN • MYSTIC BOW & NATURE',
+          tier: 'TIER I • STARTER',
+          lore: 'A graceful Noria elf archer wearing emerald-forged armor with flowing golden hair and a luminous bow, trailed by swirling leaves and nature energy.',
+          locked: false,
+          auraColor: '#4ADE80',
+          auraSecondary: '#A7F3D0',
+          stats: [
+            { key: 'STR', label: 'STRENGTH', val: 22, max: 40 },
+            { key: 'AGI', label: 'AGILITY', val: 25, max: 40 },
+            { key: 'VIT', label: 'VITALITY', val: 20, max: 40 },
+            { key: 'ENE', label: 'ENERGY', val: 15, max: 40 }
+          ],
+          metrics: { hp: '80', mp: '30', atk: '12–16', def: '14' },
+          skills: [
+            { icon: 'north_east', name: 'TRIPLE SHOT', desc: 'Fires three emerald-tipped arrows at once.' },
+            { icon: 'ac_unit', name: 'ICE ARROW', desc: 'Freezes enemies in place with frost magic.' },
+            { icon: 'spa', name: 'NATURE HEAL', desc: 'Restores vitality with ancient Noria light.' }
+          ],
+          gear: [
+            'CELESTIAL SPIRIT BOW',
+            'EMERALD VINE ARMOR',
+            'SILVER QUIVER'
+          ]
+        },
+        dw: {
+          id: 'dw',
+          name: 'DARK WIZARD',
+          origin: 'REALM: LORENCIA ACADEMY',
+          role: 'ARCANE CASTER • ANCIENT STAFF & RUNES',
+          tier: 'TIER I • STARTER',
+          lore: 'A mysterious sorcerer draped in a dark enchanted robe, wielding an ancient crystal staff amid violet runes and crackling arcane particles.',
+          locked: false,
+          auraColor: '#80ACF5',
+          auraSecondary: '#C084FC',
+          stats: [
+            { key: 'STR', label: 'STRENGTH', val: 18, max: 40 },
+            { key: 'AGI', label: 'AGILITY', val: 18, max: 40 },
+            { key: 'VIT', label: 'VITALITY', val: 15, max: 40 },
+            { key: 'ENE', label: 'ENERGY', val: 30, max: 40 }
+          ],
+          metrics: { hp: '60', mp: '60', atk: '16–22', def: '10' },
+          skills: [
+            { icon: 'auto_awesome', name: 'EVIL SPIRIT', desc: 'Summons dark spectral bolts across the arena.' },
+            { icon: 'meteorite', name: 'METEORITE', desc: 'Calls down a blazing star upon a single target.' },
+            { icon: 'shield', name: 'SOUL BARRIER', desc: 'Wraps the caster in a mana-absorbing ward.' }
+          ],
+          gear: [
+            'LEGENDARY CRYSTAL STAFF',
+            'MIDNIGHT ARCANE ROBE',
+            'SAPPHIRE TOME'
+          ]
+        },
+        mg: {
+          id: 'mg',
+          name: 'MAGIC GLADIATOR',
+          origin: 'REALM: KANTURU',
+          role: 'HYBRID SPELLBLADE • FLAMING SWORD & MAGIC',
+          tier: 'TIER II • UNLOCKS LV 120',
+          lore: 'A fierce hybrid warrior fusing swordsmanship and elemental sorcery with a flaming blade. Sealed by enchanted chains until you reach Level 120.',
+          locked: true,
+          unlockLevel: 120,
+          auraColor: '#F97316',
+          auraSecondary: '#FF5449',
+          stats: [
+            { key: 'STR', label: 'STRENGTH', val: 26, max: 40 },
+            { key: 'AGI', label: 'AGILITY', val: 26, max: 40 },
+            { key: 'VIT', label: 'VITALITY', val: 26, max: 40 },
+            { key: 'ENE', label: 'ENERGY', val: 26, max: 40 }
+          ],
+          metrics: { hp: '110', mp: '60', atk: '20–26', def: '18' },
+          skills: [
+            { icon: 'flash_on', name: 'POWER SLASH', desc: 'Sweeping arcane wave unleashed from the blade.' },
+            { icon: 'whatshot', name: 'FLAME STRIKE', desc: 'Ignites enemies with twin searing slashes.' },
+            { icon: 'local_fire_department', name: 'FIRE SLASH', desc: 'Shatters armor with molten rune energy.' }
+          ],
+          gear: [
+            'RUNE FLAME BLADE',
+            'STORM CROW MAIL',
+            'CHAINED WAR SEAL'
+          ]
+        },
+        dl: {
+          id: 'dl',
+          name: 'DARK LORD',
+          origin: 'REALM: VALLEY OF LOREN',
+          role: 'ROYAL COMMANDER • DARK SCEPTRE & CAPE',
+          tier: 'TIER III • UNLOCKS LV 150',
+          lore: 'A sovereign dark lord clad in royal black plate and a majestic crimson cape, commanding dark red abyssal power. Sealed by ancient runes until Level 150.',
+          locked: true,
+          unlockLevel: 150,
+          auraColor: '#DC2626',
+          auraSecondary: '#C084FC',
+          stats: [
+            { key: 'STR', label: 'STRENGTH', val: 26, max: 40 },
+            { key: 'AGI', label: 'AGILITY', val: 20, max: 40 },
+            { key: 'VIT', label: 'VITALITY', val: 20, max: 40 },
+            { key: 'ENE', label: 'ENERGY', val: 15, max: 40 },
+            { key: 'CMD', label: 'COMMAND', val: 25, max: 40 }
+          ],
+          metrics: { hp: '120', mp: '45', atk: '22–28', def: '20' },
+          skills: [
+            { icon: 'flare', name: 'FIRE BURST', desc: 'Erupts abyssal crimson pillars beneath foes.' },
+            { icon: 'storm', name: 'CHAOTIC DISEIER', desc: 'Unleashes rapid dark-energy shockwaves.' },
+            { icon: 'crown', name: 'DARK HORSE', desc: 'Summons an armored steed to trample enemies.' }
+          ],
+          gear: [
+            'GREAT LORD SCEPTRE',
+            'DARK MASTER PLATE',
+            'ROYAL CAPE OF LOREN'
+          ]
+        }
+      };
+
+      const RANDOM_NAMES = ['KRONOS', 'VALERIUS', 'SYLVANA', 'KUNDUN', 'DRAKE', 'AELORIA', 'MORDEN', 'IGNIS'];
+      let activeId = 'dk';
+      let tick = 0;
+
+      function px(ctx, x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      function drawDetailSprite(cls, frame) {
+        const canvas = document.getElementById('detail-sprite');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, 56, 72);
+
+        const bob = (frame % 4 < 2) ? 0 : -1;
+        const pulse = frame % 4;
+
+        // Glowing pedestal ring
+        px(ctx, 10, 65, 36, 3, cls.auraColor);
+        px(ctx, 14, 64, 28, 1, '#FFDEA2');
+        px(ctx, 14, 68, 28, 1, cls.auraColor);
+
+        const buf = document.createElement('canvas');
+        buf.width = 56;
+        buf.height = 72;
+        const b = buf.getContext('2d');
+
+        if (cls.id === 'dk') {
+          px(b, 18, 26 + bob, 20, 28, '#5E1818');
+          px(b, 16, 36 + bob, 24, 20, '#7D2020');
+          px(b, 20, 52, 6, 13, '#4B5563');
+          px(b, 30, 52, 6, 13, '#4B5563');
+          px(b, 19, 61, 7, 4, '#2A2F38');
+          px(b, 30, 61, 7, 4, '#2A2F38');
+          px(b, 19, 28 + bob, 18, 24, '#64748B');
+          px(b, 21, 30 + bob, 14, 16, '#94A3B8');
+          px(b, 25, 34 + bob, 6, 8, '#DC2626');
+          px(b, 20, 46 + bob, 16, 4, '#D97706');
+          px(b, 13, 25 + bob, 8, 9, '#475569');
+          px(b, 35, 25 + bob, 8, 9, '#475569');
+          px(b, 12, 23 + bob, 4, 4, '#CBD5E1');
+          px(b, 40, 23 + bob, 4, 4, '#CBD5E1');
+          px(b, 22, 14 + bob, 12, 13, '#64748B');
+          px(b, 24, 16 + bob, 8, 8, '#334155');
+          px(b, 25, 19 + bob, 2, 2, '#FF5449');
+          px(b, 29, 19 + bob, 2, 2, '#FF5449');
+          px(b, 18, 11 + bob, 4, 6, '#E2E8F0');
+          px(b, 34, 11 + bob, 4, 6, '#E2E8F0');
+          px(b, 27, 10 + bob, 2, 5, '#DC2626');
+          px(b, 14, 34 + bob, 5, 14, '#475569');
+          px(b, 37, 34 + bob, 5, 14, '#475569');
+          px(b, 40, 10 + bob, 5, 34, '#CBD5E1');
+          px(b, 41, 10 + bob, 2, 32, '#F8FAFC');
+          px(b, 37, 44 + bob, 11, 3, '#D97706');
+          px(b, 41, 47 + bob, 3, 6, '#78350F');
+          px(b, 41, 53 + bob, 3, 2, '#F2BF50');
+        } else if (cls.id === 'elf') {
+          px(b, 20, 13 + bob, 16, 22, '#D97706');
+          px(b, 19, 15 + bob, 18, 14, '#FBBF24');
+          px(b, 23, 16 + bob, 10, 9, '#FDE68A');
+          px(b, 19, 18 + bob, 4, 2, '#FDE68A');
+          px(b, 33, 18 + bob, 4, 2, '#FDE68A');
+          px(b, 25, 19 + bob, 2, 2, '#15803D');
+          px(b, 29, 19 + bob, 2, 2, '#15803D');
+          px(b, 21, 26 + bob, 14, 22, '#15803D');
+          px(b, 23, 28 + bob, 10, 14, '#22C55E');
+          px(b, 21, 44 + bob, 14, 6, '#166534');
+          px(b, 22, 40 + bob, 12, 3, '#F2BF50');
+          px(b, 22, 50, 5, 15, '#14532D');
+          px(b, 29, 50, 5, 15, '#14532D');
+          px(b, 21, 61, 6, 4, '#78350F');
+          px(b, 29, 61, 6, 4, '#78350F');
+          px(b, 16, 28 + bob, 5, 14, '#22C55E');
+          px(b, 35, 28 + bob, 5, 14, '#22C55E');
+          px(b, 10, 18 + bob, 3, 32, '#4ADE80');
+          px(b, 13, 15 + bob, 3, 5, '#86EFAC');
+          px(b, 13, 48 + bob, 3, 5, '#86EFAC');
+          px(b, 15, 18 + bob, 1, 32, '#DCFCE7');
+          px(b, 8, 33 + bob, 10, 2, '#F2BF50');
+        } else if (cls.id === 'dw') {
+          px(b, 18, 26 + bob, 20, 38, '#1E1B4B');
+          px(b, 20, 28 + bob, 16, 34, '#312E81');
+          px(b, 24, 28 + bob, 8, 34, '#4338CA');
+          px(b, 22, 42 + bob, 12, 3, '#F2BF50');
+          px(b, 20, 12 + bob, 16, 15, '#312E81');
+          px(b, 22, 14 + bob, 12, 11, '#1E1B4B');
+          px(b, 24, 17 + bob, 8, 7, '#0F172A');
+          px(b, 25, 19 + bob, 2, 2, '#80ACF5');
+          px(b, 29, 19 + bob, 2, 2, '#80ACF5');
+          px(b, 14, 28 + bob, 6, 16, '#312E81');
+          px(b, 36, 28 + bob, 6, 16, '#312E81');
+          px(b, 41, 18 + bob, 3, 46, '#78350F');
+          px(b, 40, 14 + bob, 5, 6, '#F2BF50');
+          px(b, 41, 10 + bob + (pulse % 2), 3, 5, '#80ACF5');
+          px(b, 42, 11 + bob + (pulse % 2), 1, 3, '#E0F2FE');
+        } else if (cls.id === 'mg') {
+          px(b, 22, 11 + bob, 12, 7, '#EA580C');
+          px(b, 20, 13 + bob, 3, 4, '#F97316');
+          px(b, 33, 13 + bob, 3, 4, '#F97316');
+          px(b, 23, 16 + bob, 10, 9, '#FDBA74');
+          px(b, 25, 19 + bob, 2, 2, '#7C2D12');
+          px(b, 29, 19 + bob, 2, 2, '#7C2D12');
+          px(b, 19, 26 + bob, 18, 24, '#7C2D12');
+          px(b, 21, 28 + bob, 14, 16, '#9A3412');
+          px(b, 25, 32 + bob, 6, 8, '#F97316');
+          px(b, 15, 25 + bob, 6, 8, '#B45309');
+          px(b, 35, 25 + bob, 6, 8, '#B45309');
+          px(b, 21, 50, 6, 14, '#431407');
+          px(b, 29, 50, 6, 14, '#431407');
+          px(b, 40, 14 + bob, 4, 30, '#FDBA74');
+          px(b, 39, 12 + bob, 6, 10, pulse % 2 === 0 ? '#F97316' : '#FF5449');
+          px(b, 37, 44 + bob, 10, 3, '#F2BF50');
+        } else if (cls.id === 'dl') {
+          px(b, 14, 24 + bob, 28, 38, '#450A0A');
+          px(b, 16, 26 + bob, 24, 34, '#7F1D1D');
+          px(b, 20, 27 + bob, 16, 24, '#18181B');
+          px(b, 22, 29 + bob, 12, 16, '#27272A');
+          px(b, 25, 33 + bob, 6, 8, '#DC2626');
+          px(b, 14, 24 + bob, 7, 9, '#27272A');
+          px(b, 35, 24 + bob, 7, 9, '#27272A');
+          px(b, 15, 23 + bob, 4, 2, '#F2BF50');
+          px(b, 37, 23 + bob, 4, 2, '#F2BF50');
+          px(b, 22, 13 + bob, 12, 13, '#18181B');
+          px(b, 23, 10 + bob, 2, 4, '#F2BF50');
+          px(b, 27, 9 + bob, 2, 5, '#F2BF50');
+          px(b, 31, 10 + bob, 2, 4, '#F2BF50');
+          px(b, 25, 19 + bob, 2, 2, '#EF4444');
+          px(b, 29, 19 + bob, 2, 2, '#EF4444');
+          px(b, 21, 51, 6, 13, '#09090B');
+          px(b, 29, 51, 6, 13, '#09090B');
+          px(b, 41, 20 + bob, 3, 44, '#3F3F46');
+          px(b, 39, 14 + bob, 7, 7, '#DC2626');
+          px(b, 41, 16 + bob, 3, 3, '#FCA5A5');
+        }
+
+        // 1px glowing pixel outline
+        ctx.save();
+        ctx.globalAlpha = 0.85;
+        const glowCanvas = document.createElement('canvas');
+        glowCanvas.width = 56;
+        glowCanvas.height = 72;
+        const gctx = glowCanvas.getContext('2d');
+        gctx.drawImage(buf, 0, 0);
+        gctx.globalCompositeOperation = 'source-in';
+        gctx.fillStyle = cls.auraColor;
+        gctx.fillRect(0, 0, 56, 72);
+        [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(([ox, oy]) => ctx.drawImage(glowCanvas, ox, oy));
+        ctx.restore();
+
+        ctx.drawImage(buf, 0, 0);
+
+        // Animated particles
+        for (let p = 0; p < 7; p++) {
+          const py = 58 - ((tick * 2 + p * 10) % 48);
+          const pxPos = 12 + ((p * 8 + Math.sin(tick * 0.4 + p) * 4) % 32);
+          px(ctx, pxPos, py, 2, 2, p % 2 === 0 ? cls.auraColor : cls.auraSecondary);
+        }
+      }
+
+      function renderHero(id) {
+        const cls = HEROES[id];
+        if (!cls) return;
+        activeId = id;
+
+        // Tabs styling
+        document.querySelectorAll('.class-tab').forEach(tab => {
+          const isCurrent = tab.getAttribute('data-class-tab') === id;
+          tab.className = isCurrent
+            ? 'class-tab px-gutter-sm py-gutter-xs bg-dark-primary text-dark-on-primary border-2 border-accent rounded-sm font-body text-label-sm uppercase cursor-pointer'
+            : 'class-tab px-gutter-sm py-gutter-xs bg-dark-surface-container text-dark-on-surface-variant border-2 border-dark-outline-variant rounded-sm font-body text-label-sm uppercase hover:border-dark-primary cursor-pointer';
+        });
+
+        // Header & Lore
+        document.getElementById('detail-name').textContent = cls.name;
+        document.getElementById('detail-origin').textContent = cls.origin;
+        document.getElementById('detail-role').textContent = cls.role;
+        document.getElementById('detail-lore').textContent = cls.lore;
+        document.getElementById('detail-power-rank').textContent = cls.tier;
+
+        // Status badges & CTA
+        const availBadge = document.getElementById('detail-badge-available');
+        const lockedBadge = document.getElementById('detail-badge-locked');
+        const lockedText = document.getElementById('detail-locked-text');
+        const btnCreate = document.getElementById('btn-create-detail');
+        const btnIcon = document.getElementById('btn-create-icon');
+        const btnLabel = document.getElementById('btn-create-label');
+
+        if (cls.locked) {
+          availBadge.hidden = true;
+          lockedBadge.hidden = false;
+          lockedText.textContent = `LEVEL ${cls.unlockLevel} REQUIRED`;
+          btnCreate.disabled = true;
+          btnCreate.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm md:py-gutter-md bg-dark-surface-container-high text-dark-on-surface-variant border-2 border-dark-outline-variant rounded-sm font-label text-label-lg uppercase tracking-wider opacity-80 cursor-not-allowed pixel-bevel';
+          btnIcon.textContent = 'lock';
+          btnLabel.textContent = `LOCKED — LEVEL ${cls.unlockLevel}`;
+        } else {
+          availBadge.hidden = false;
+          lockedBadge.hidden = true;
+          btnCreate.disabled = false;
+          btnCreate.className = 'w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm md:py-gutter-md bg-dark-primary text-dark-on-primary border-2 border-accent rounded-sm font-label text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:brightness-110 active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent pixel-bevel';
+          btnIcon.textContent = 'swords';
+          btnLabel.textContent = 'CREATE CHARACTER';
+        }
+
+        // Base Stats
+        const statsGrid = document.getElementById('stats-grid');
+        statsGrid.innerHTML = cls.stats.map(s => {
+          const pct = Math.round((s.val / s.max) * 100);
+          return `
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface uppercase">${s.label}</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-primary tabular-nums">${s.val}</span>
+              </div>
+              <div class="w-full h-2.5 bg-dark-surface-container border border-dark-outline-variant rounded-none overflow-hidden">
+                <div class="h-full bg-dark-primary" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Derived Metrics
+        document.getElementById('metric-hp').textContent = cls.metrics.hp;
+        document.getElementById('metric-mp').textContent = cls.metrics.mp;
+        document.getElementById('metric-atk').textContent = cls.metrics.atk;
+        document.getElementById('metric-def').textContent = cls.metrics.def;
+
+        // Skills
+        document.getElementById('skills-list').innerHTML = cls.skills.map(sk => `
+          <li class="flex items-start gap-gutter-sm bg-dark-surface-container border border-dark-outline-variant rounded-sm p-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-dark-primary mt-0.5" aria-hidden="true">${sk.icon}</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface uppercase">${sk.name}</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">${sk.desc}</span>
+            </div>
+          </li>
+        `).join('');
+
+        // Gear
+        document.getElementById('gear-list').innerHTML = cls.gear.map(g => `
+          <li class="flex items-center gap-gutter-xs bg-dark-surface-container border border-dark-outline-variant rounded-sm px-gutter-sm py-gutter-xs">
+            <span class="material-symbols-outlined text-label-sm text-dark-secondary" aria-hidden="true">shield</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface uppercase">${g}</span>
+          </li>
+        `).join('');
+
+        drawDetailSprite(cls, Math.floor(tick / 6));
+      }
+
+      document.querySelectorAll('.class-tab').forEach(btn => {
+        btn.addEventListener('click', () => renderHero(btn.getAttribute('data-class-tab')));
+      });
+
+      document.getElementById('btn-random-name').addEventListener('click', () => {
+        const input = document.getElementById('char-name-input');
+        const next = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+        input.value = next;
+      });
+
+      let toastTimer = null;
+      document.getElementById('btn-create-detail').addEventListener('click', () => {
+        const cls = HEROES[activeId];
+        if (!cls || cls.locked) return;
+        const heroName = (document.getElementById('char-name-input').value || 'HERO').trim().toUpperCase();
+        const toast = document.getElementById('detail-toast');
+        document.getElementById('detail-toast-text').textContent = `${heroName} (${cls.name}) READY FOR LORENCIA!`;
+        toast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
+      });
+
+      function loop() {
+        tick++;
+        if (tick % 6 === 0) {
+          drawDetailSprite(HEROES[activeId], Math.floor(tick / 6));
+        }
+        requestAnimationFrame(loop);
+      }
+
+      renderHero('dk');
+      loop();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "MU Online 8-Bit: Crónicas de Lorencia",
+  "description": "MMORPG de combate en tiempo real en estilo pixel art 8 bits inspirado en MU Online, con las 5 clases clásicas, mazmorras dinámicas, progresión de habilidades por uso y árboles de talentos profundos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

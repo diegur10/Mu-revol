@@ -1,0 +1,784 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MU REVOL KINGS — Character Selection</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F2BF50',
+        'class-dk': '#FF5449',
+        'class-elf': '#4ADE80',
+        'class-dw': '#80ACF5',
+        'class-mg': '#F97316',
+        'class-dl': '#C084FC',
+        'light-primary': '#7A5900',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C99A2E',
+        'light-on-primary-container': '#4A3400',
+        'light-secondary': '#705B31',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCDFA9',
+        'light-on-secondary-container': '#776136',
+        'light-tertiary': '#2E5EA2',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#76A2EA',
+        'light-on-tertiary-container': '#003770',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F2',
+        'light-on-background': '#1F1B13',
+        'light-surface': '#FFF8F2',
+        'light-surface-container-low': '#FCF2E5',
+        'light-surface-container': '#F6ECE0',
+        'light-surface-container-high': '#F1E7DA',
+        'light-on-surface': '#1F1B13',
+        'light-on-surface-variant': '#4F4636',
+        'light-outline': '#817664',
+        'light-outline-variant': '#D2C5B0',
+        'dark-primary': '#F2BF50',
+        'dark-on-primary': '#402D00',
+        'dark-primary-container': '#C99A2E',
+        'dark-on-primary-container': '#4A3400',
+        'dark-secondary': '#DFC38F',
+        'dark-on-secondary': '#3F2E07',
+        'dark-secondary-container': '#59461E',
+        'dark-on-secondary-container': '#D0B582',
+        'dark-tertiary': '#A9C7FF',
+        'dark-on-tertiary': '#003063',
+        'dark-tertiary-container': '#76A2EA',
+        'dark-on-tertiary-container': '#003770',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#17130C',
+        'dark-on-background': '#EBE1D5',
+        'dark-surface': '#17130C',
+        'dark-surface-container-low': '#1F1B13',
+        'dark-surface-container': '#231F17',
+        'dark-surface-container-high': '#2E2921',
+        'dark-on-surface': '#EBE1D5',
+        'dark-on-surface-variant': '#D2C5B0',
+        'dark-outline': '#9B8F7C',
+        'dark-outline-variant': '#4F4636',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Press Start 2P"', 'sans-serif'],
+        'headline': ['"Press Start 2P"', 'sans-serif'],
+        'title': ['"Silkscreen"', 'sans-serif'],
+        'body': ['"Silkscreen"', 'sans-serif'],
+        'label': ['"Press Start 2P"', 'sans-serif'],
+        'mono': ['"VT323"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '2px', fontWeight: '400' }],
+        'display-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '1px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '1px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'body-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-md': ['20px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .pixelated {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    .pixel-text-shadow {
+      text-shadow: 0 3px 0 #110E07, 2px 0 0 #110E07, -2px 0 0 #110E07, 0 -2px 0 #110E07;
+    }
+    .pixel-bevel {
+      box-shadow: inset 0 2px 0 rgba(255, 222, 162, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.65);
+    }
+    .camera-stage {
+      transition: transform 350ms cubic-bezier(0.2, 0, 0, 1);
+      transform-origin: center center;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .rune-float {
+      animation: floatSlow 2.6s steps(4, end) infinite;
+    }
+    /* Mobile vertical (portrait) 2-tier semicircle */
+    .slot-dk  { left: 31%; top: 63%; }
+    .slot-elf { left: 22%; top: 41%; }
+    .slot-dw  { left: 50%; top: 37%; }
+    .slot-mg  { left: 78%; top: 41%; }
+    .slot-dl  { left: 69%; top: 63%; }
+    /* PC & rotated landscape: exact 16:9 sanctuary pedestals */
+    @media (min-width: 768px) {
+      .slot-dk  { left: 27.5%; top: 58.2%; }
+      .slot-elf { left: 37.8%; top: 53.6%; }
+      .slot-dw  { left: 50.0%; top: 51.0%; }
+      .slot-mg  { left: 62.2%; top: 53.6%; }
+      .slot-dl  { left: 72.5%; top: 58.2%; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[1024px] flex flex-col items-center justify-center p-0 md:p-gutter-md select-none overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Main Responsive Viewport: Vertical on Mobile Portrait, 16:9 Widescreen on PC & Rotated Landscape -->
+  <main class="relative w-full min-h-[1024px] md:min-h-0 md:max-w-7xl md:aspect-video bg-dark-surface md:border-2 border-dark-outline-variant md:rounded-sm overflow-hidden pixel-bevel flex flex-col justify-between md:block" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Camera-Controlled Sanctuary Scene Layer -->
+    <div id="camera-stage" class="camera-stage absolute inset-0 w-full h-full">
+      <!-- Pixel Art Sanctuary Background -->
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFP9yf9QuNIzD7FJwCIkwroHKjMhKFzjiZEzEic4anW_UOFMev8A3EDTYjPbNrmFHjuPW6MRru1nW_Q4eRXIodfn5XpDulaD6KhduiuvZm8vp9XfXd3j9mu2X1_mAF8w4VKVXMqUNcFhrk0scmJprkCxcEa0rynCbOMcJww-mPzKqmvKAzHU8A2COCUQsRBjTVlUF2mbpn7PFrTy1gC6ZKYhX8ysFk0zJpaZSl0jmqTwcnBtUWS8p89O8" alt="Ancient magical sanctuary in the continent of MU with medieval castle, portals, floating crystals, and five semicircular stone pedestals" class="w-full h-full object-cover object-center pixelated">
+
+      <!-- Subtle Vignette Scrim for Top Title & Bottom HUD Readability -->
+      <div class="absolute inset-0 bg-gradient-to-b from-dark-surface/80 via-transparent to-dark-surface/95 pointer-events-none"></div>
+
+      <!-- Ambient Sanctuary Magical Particles Canvas -->
+      <canvas id="ambient-particles" width="640" height="360" class="absolute inset-0 w-full h-full pointer-events-none pixelated"></canvas>
+
+      <!-- Five Semicircular Character Pedestal Slots -->
+      <div id="pedestal-layer" class="absolute inset-0 w-full h-full">
+
+        <!-- 1. DARK KNIGHT (DK) -->
+        <button type="button" data-class-id="dk" aria-label="Select Dark Knight" class="char-slot slot-dk group absolute -translate-x-1/2 -translate-y-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer">
+          <div class="relative flex flex-col items-center">
+            <canvas id="sprite-dk" width="56" height="72" class="w-24 h-32 md:w-28 md:h-36 lg:w-36 lg:h-44 pixelated transition-transform duration-state-change ease-state-change group-hover:-translate-y-1"></canvas>
+            <span data-design-text-token="label-sm" class="absolute -bottom-5 px-gutter-sm py-0.5 bg-dark-surface-container-low/95 border border-dark-outline-variant rounded-sm font-body text-label-sm text-dark-on-surface uppercase tracking-wider">
+              DK
+            </span>
+          </div>
+        </button>
+
+        <!-- 2. FAIRY ELF (ELF) -->
+        <button type="button" data-class-id="elf" aria-label="Select Fairy Elf" class="char-slot slot-elf group absolute -translate-x-1/2 -translate-y-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer">
+          <div class="relative flex flex-col items-center">
+            <canvas id="sprite-elf" width="56" height="72" class="w-20 h-28 md:w-24 md:h-32 lg:w-32 lg:h-40 pixelated transition-transform duration-state-change ease-state-change group-hover:-translate-y-1"></canvas>
+            <span data-design-text-token="label-sm" class="absolute -bottom-5 px-gutter-sm py-0.5 bg-dark-surface-container-low/95 border border-dark-outline-variant rounded-sm font-body text-label-sm text-dark-on-surface uppercase tracking-wider">
+              ELF
+            </span>
+          </div>
+        </button>
+
+        <!-- 3. DARK WIZARD (DW) -->
+        <button type="button" data-class-id="dw" aria-label="Select Dark Wizard" class="char-slot slot-dw group absolute -translate-x-1/2 -translate-y-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer">
+          <div class="relative flex flex-col items-center">
+            <canvas id="sprite-dw" width="56" height="72" class="w-20 h-28 md:w-24 md:h-32 lg:w-32 lg:h-40 pixelated transition-transform duration-state-change ease-state-change group-hover:-translate-y-1"></canvas>
+            <span data-design-text-token="label-sm" class="absolute -bottom-5 px-gutter-sm py-0.5 bg-dark-surface-container-low/95 border border-dark-outline-variant rounded-sm font-body text-label-sm text-dark-on-surface uppercase tracking-wider">
+              DW
+            </span>
+          </div>
+        </button>
+
+        <!-- 4. MAGIC GLADIATOR (MG) - LOCKED LV 120 -->
+        <button type="button" data-class-id="mg" aria-label="Inspect Magic Gladiator (Locked, Level 120 required)" class="char-slot slot-mg group absolute -translate-x-1/2 -translate-y-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer">
+          <div class="relative flex flex-col items-center">
+            <span data-design-text-token="label-sm" class="rune-float mb-gutter-xs px-gutter-xs md:px-gutter-sm py-0.5 bg-dark-error-container text-dark-on-error-container border border-dark-error rounded-sm font-body text-label-sm uppercase inline-flex items-center gap-gutter-xs whitespace-nowrap">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+              <span>LEVEL 120</span>
+            </span>
+            <canvas id="sprite-mg" width="56" height="72" class="w-20 h-28 md:w-24 md:h-32 lg:w-32 lg:h-40 pixelated transition-transform duration-state-change ease-state-change group-hover:-translate-y-1"></canvas>
+            <span data-design-text-token="label-sm" class="absolute -bottom-5 px-gutter-sm py-0.5 bg-dark-surface-container-low/95 border border-dark-outline-variant rounded-sm font-body text-label-sm text-dark-on-surface-variant uppercase tracking-wider">
+              MG
+            </span>
+          </div>
+        </button>
+
+        <!-- 5. DARK LORD (DL) - LOCKED LV 150 -->
+        <button type="button" data-class-id="dl" aria-label="Inspect Dark Lord (Locked, Level 150 required)" class="char-slot slot-dl group absolute -translate-x-1/2 -translate-y-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer">
+          <div class="relative flex flex-col items-center">
+            <span data-design-text-token="label-sm" class="rune-float mb-gutter-xs px-gutter-xs md:px-gutter-sm py-0.5 bg-dark-error-container text-dark-on-error-container border border-dark-error rounded-sm font-body text-label-sm uppercase inline-flex items-center gap-gutter-xs whitespace-nowrap">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+              <span>LEVEL 150</span>
+            </span>
+            <canvas id="sprite-dl" width="56" height="72" class="w-24 h-32 md:w-28 md:h-36 lg:w-36 lg:h-44 pixelated transition-transform duration-state-change ease-state-change group-hover:-translate-y-1"></canvas>
+            <span data-design-text-token="label-sm" class="absolute -bottom-5 px-gutter-sm py-0.5 bg-dark-surface-container-low/95 border border-dark-outline-variant rounded-sm font-body text-label-sm text-dark-on-surface-variant uppercase tracking-wider">
+              DL
+            </span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- TOP CENTER HEADER OVERLAY -->
+    <header class="relative z-20 flex flex-col items-center text-center pt-gutter-md lg:pt-gutter-lg px-gutter-md pointer-events-none">
+      <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-dark-primary pixel-text-shadow uppercase tracking-widest">
+        MU REVOL KINGS
+      </h1>
+      <p data-design-text-token="title-md" class="mt-gutter-xs font-title text-title-md text-dark-on-surface pixel-text-shadow uppercase tracking-widest">
+        CHOOSE YOUR DESTINY
+      </p>
+    </header>
+
+    <!-- BOTTOM HUD: CHARACTER INFORMATION PANEL + CREATE CHARACTER CTA -->
+    <section aria-label="Character Information and Creation" class="relative md:absolute md:bottom-0 md:inset-x-0 z-20 p-gutter-sm md:p-gutter-lg flex flex-col items-center gap-gutter-sm mt-auto">
+
+      <!-- Character Information Panel (copied from card-elevated) -->
+      <article id="info-panel" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-4xl bg-dark-surface-container-low/95 text-dark-on-surface border-2 border-dark-outline-variant rounded-sm p-gutter-sm md:p-gutter-md pixel-bevel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-sm md:gap-gutter-md items-center">
+
+          <!-- Left: Class Name, Specialization & Status -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 id="info-name" data-design-text-token="headline-md" class="font-title text-headline-md text-dark-primary uppercase">
+                DARK KNIGHT (DK)
+              </h2>
+
+              <!-- Status Badge (toggles between badge-status and badge-error) -->
+              <span id="info-badge-available" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-secondary-container text-dark-on-secondary-container border border-dark-primary rounded-sm font-body text-label-sm uppercase">
+                <span data-design-text-token="label-sm">AVAILABLE</span>
+              </span>
+
+              <span id="info-badge-locked" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" hidden class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-dark-error-container text-dark-on-error-container border border-dark-error rounded-sm font-body text-label-sm uppercase">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">lock</span>
+                <span id="info-locked-text" data-design-text-token="label-sm">LEVEL 120 REQUIRED</span>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">swords</span>
+              <span id="info-spec" data-design-text-token="label-sm" class="font-body text-label-sm uppercase">
+                VANGUARD MELEE • TWO-HANDED SWORD &amp; FURY
+              </span>
+            </div>
+          </div>
+
+          <!-- Right: Class Description -->
+          <div class="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-dark-outline-variant pt-gutter-sm lg:pt-0 lg:pl-gutter-md">
+            <p id="info-desc" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+              A relentless warrior of Lorencia clad in heavy metallic plate armor, wielding a massive greatsword wreathed in crimson and flame energy.
+            </p>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Bottom Center Action Row: Prev / CREATE CHARACTER / Next -->
+      <div class="flex items-center justify-center gap-gutter-sm md:gap-gutter-md w-full">
+        <button id="btn-prev" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous Class" class="inline-flex items-center justify-center p-gutter-sm bg-dark-surface-container text-dark-on-surface border-2 border-dark-outline-variant rounded-sm transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent pixel-bevel">
+          <span class="material-symbols-outlined">chevron_left</span>
+        </button>
+
+        <!-- Primary Medieval CTA (button-primary) -->
+        <button id="btn-create" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-xl py-gutter-sm md:py-gutter-md bg-dark-primary text-dark-on-primary border-2 border-accent rounded-sm font-label text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:brightness-110 active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent pixel-bevel">
+          <span id="btn-create-icon" class="material-symbols-outlined" aria-hidden="true">swords</span>
+          <span id="btn-create-label" data-design-text-token="label-lg">CREATE CHARACTER</span>
+        </button>
+
+        <button id="btn-next" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next Class" class="inline-flex items-center justify-center p-gutter-sm bg-dark-surface-container text-dark-on-surface border-2 border-dark-outline-variant rounded-sm transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent pixel-bevel">
+          <span class="material-symbols-outlined">chevron_right</span>
+        </button>
+      </div>
+
+    </section>
+
+    <!-- Realm Entry Feedback Banner (hidden until CREATE CHARACTER is clicked) -->
+    <div id="realm-toast" role="status" hidden class="absolute top-24 left-1/2 -translate-x-1/2 z-30 px-gutter-lg py-gutter-sm bg-dark-surface-container-high border-2 border-dark-primary rounded-sm pixel-bevel flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-dark-primary" aria-hidden="true">auto_awesome</span>
+      <span id="realm-toast-text" data-design-text-token="label-sm" class="font-body text-label-sm text-dark-on-surface uppercase">
+        SUMMONING HERO INTO LORENCIA...
+      </span>
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const CLASSES = [
+        {
+          id: 'dk',
+          name: 'DARK KNIGHT (DK)',
+          spec: 'VANGUARD MELEE • HEAVY BLADE & FURY',
+          desc: 'A powerful medieval warrior clad in heavy metallic armor, carrying a massive broadsword. Surrounded by fierce red and orange battle energy.',
+          locked: false,
+          unlockReq: 'AVAILABLE',
+          auraColor: '#FF5449',
+          auraSecondary: '#F97316',
+          camera: { x: 3.6, y: 1.5, scale: 1.09 }
+        },
+        {
+          id: 'elf',
+          name: 'FAIRY ELF (ELF)',
+          spec: 'RANGED MARKSMAN • MYSTIC BOW & NATURE',
+          desc: 'A graceful Noria elf archer wearing emerald-forged armor with flowing golden hair and a luminous bow, trailed by swirling leaves and nature energy.',
+          locked: false,
+          unlockReq: 'AVAILABLE',
+          auraColor: '#4ADE80',
+          auraSecondary: '#A7F3D0',
+          camera: { x: 1.8, y: 2.0, scale: 1.09 }
+        },
+        {
+          id: 'dw',
+          name: 'DARK WIZARD (DW)',
+          spec: 'ARCANE CASTER • ANCIENT STAFF & RUNES',
+          desc: 'A mysterious sorcerer draped in a dark enchanted robe, wielding an ancient crystal staff amid violet runes and crackling arcane particles.',
+          locked: false,
+          unlockReq: 'AVAILABLE',
+          auraColor: '#80ACF5',
+          auraSecondary: '#C084FC',
+          camera: { x: 0, y: 2.5, scale: 1.09 }
+        },
+        {
+          id: 'mg',
+          name: 'MAGIC GLADIATOR (MG)',
+          spec: 'HYBRID SPELLBLADE • FLAMING SWORD & MAGIC',
+          desc: 'A fierce hybrid warrior fusing swordsmanship and elemental sorcery with a flaming blade. Sealed by enchanted chains until you reach Level 120.',
+          locked: true,
+          unlockLevel: 120,
+          unlockReq: 'LOCKED — LEVEL 120',
+          auraColor: '#F97316',
+          auraSecondary: '#FF5449',
+          camera: { x: -1.8, y: 2.0, scale: 1.09 }
+        },
+        {
+          id: 'dl',
+          name: 'DARK LORD (DL)',
+          spec: 'ROYAL COMMANDER • DARK SCEPTRE & CAPE',
+          desc: 'A sovereign dark lord clad in royal black plate and a majestic crimson cape, commanding dark red abyssal power. Sealed by ancient runes until Level 150.',
+          locked: true,
+          unlockLevel: 150,
+          unlockReq: 'LOCKED — LEVEL 150',
+          auraColor: '#DC2626',
+          auraSecondary: '#C084FC',
+          camera: { x: -3.6, y: 1.5, scale: 1.09 }
+        }
+      ];
+
+      let selectedId = 'dk';
+      let tick = 0;
+
+      const cameraStage = document.getElementById('camera-stage');
+      const infoName = document.getElementById('info-name');
+      const infoSpec = document.getElementById('info-spec');
+      const infoDesc = document.getElementById('info-desc');
+      const infoBadgeAvailable = document.getElementById('info-badge-available');
+      const infoBadgeLocked = document.getElementById('info-badge-locked');
+      const infoLockedText = document.getElementById('info-locked-text');
+      const btnCreate = document.getElementById('btn-create');
+      const btnCreateLabel = document.getElementById('btn-create-label');
+      const btnCreateIcon = document.getElementById('btn-create-icon');
+      const realmToast = document.getElementById('realm-toast');
+      const realmToastText = document.getElementById('realm-toast-text');
+
+      // Pixel-art drawing helper
+      function px(ctx, x, y, w, h, color) {
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      }
+
+      // Draw crisp 16-bit pixel-art character sprites (56x72 grid)
+      function drawCharacter(cls, isSelected, frame) {
+        const canvas = document.getElementById('sprite-' + cls.id);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, 56, 72);
+
+        const bob = (frame % 4 < 2) ? 0 : -1;
+        const pulse = (frame % 4);
+        const dim = cls.locked && !isSelected;
+
+        // Pedestal glow ring at feet
+        const ringColor = isSelected ? cls.auraColor : (cls.locked ? '#5C2222' : '#8B7447');
+        px(ctx, 12, 65, 32, 3, ringColor);
+        px(ctx, 16, 64, 24, 1, isSelected ? '#FFDEA2' : ringColor);
+        px(ctx, 16, 68, 24, 1, ringColor);
+
+        // Create offscreen buffer for sprite so we can add a 1px glowing pixel outline when selected
+        const buf = document.createElement('canvas');
+        buf.width = 56;
+        buf.height = 72;
+        const b = buf.getContext('2d');
+
+        if (cls.id === 'dk') {
+          // DARK KNIGHT: Heavy metallic armor, horned helm, huge broadsword
+          // Cape behind
+          px(b, 18, 26 + bob, 20, 28, '#5E1818');
+          px(b, 16, 36 + bob, 24, 20, '#7D2020');
+          // Boots & Greaves
+          px(b, 20, 52, 6, 13, '#4B5563');
+          px(b, 30, 52, 6, 13, '#4B5563');
+          px(b, 19, 61, 7, 4, '#2A2F38');
+          px(b, 30, 61, 7, 4, '#2A2F38');
+          // Heavy Armor Torso
+          px(b, 19, 28 + bob, 18, 24, '#64748B');
+          px(b, 21, 30 + bob, 14, 16, '#94A3B8');
+          px(b, 25, 34 + bob, 6, 8, '#DC2626'); // Crimson crest
+          px(b, 20, 46 + bob, 16, 4, '#D97706'); // Gold belt
+          // Pauldrons (spiked shoulders)
+          px(b, 13, 25 + bob, 8, 9, '#475569');
+          px(b, 35, 25 + bob, 8, 9, '#475569');
+          px(b, 12, 23 + bob, 4, 4, '#CBD5E1');
+          px(b, 40, 23 + bob, 4, 4, '#CBD5E1');
+          // Helmet & Horns
+          px(b, 22, 14 + bob, 12, 13, '#64748B');
+          px(b, 24, 16 + bob, 8, 8, '#334155');
+          px(b, 25, 19 + bob, 2, 2, '#FF5449'); // Glowing eye
+          px(b, 29, 19 + bob, 2, 2, '#FF5449');
+          px(b, 18, 11 + bob, 4, 6, '#E2E8F0'); // Left horn
+          px(b, 34, 11 + bob, 4, 6, '#E2E8F0'); // Right horn
+          px(b, 27, 10 + bob, 2, 5, '#DC2626'); // Plume
+          // Arms & Gauntlets
+          px(b, 14, 34 + bob, 5, 14, '#475569');
+          px(b, 37, 34 + bob, 5, 14, '#475569');
+          // Giant Broadsword (right hand)
+          px(b, 40, 10 + bob, 5, 34, '#CBD5E1');
+          px(b, 41, 10 + bob, 2, 32, '#F8FAFC');
+          px(b, 37, 44 + bob, 11, 3, '#D97706'); // Crossguard
+          px(b, 41, 47 + bob, 3, 6, '#78350F'); // Hilt
+          px(b, 41, 53 + bob, 3, 2, '#F2BF50'); // Pommel
+        } else if (cls.id === 'elf') {
+          // FAIRY ELF: Emerald armor, long golden hair, glowing bow
+          // Long golden hair
+          px(b, 20, 13 + bob, 16, 22, '#D97706');
+          px(b, 19, 15 + bob, 18, 14, '#FBBF24');
+          // Face & pointed elf ears
+          px(b, 23, 16 + bob, 10, 9, '#FDE68A');
+          px(b, 19, 18 + bob, 4, 2, '#FDE68A');
+          px(b, 33, 18 + bob, 4, 2, '#FDE68A');
+          px(b, 25, 19 + bob, 2, 2, '#15803D');
+          px(b, 29, 19 + bob, 2, 2, '#15803D');
+          // Emerald tunic & armor
+          px(b, 21, 26 + bob, 14, 22, '#15803D');
+          px(b, 23, 28 + bob, 10, 14, '#22C55E');
+          px(b, 21, 44 + bob, 14, 6, '#166534');
+          px(b, 22, 40 + bob, 12, 3, '#F2BF50'); // Gold sash
+          // Boots
+          px(b, 22, 50, 5, 15, '#14532D');
+          px(b, 29, 50, 5, 15, '#14532D');
+          px(b, 21, 61, 6, 4, '#78350F');
+          px(b, 29, 61, 6, 4, '#78350F');
+          // Arms
+          px(b, 16, 28 + bob, 5, 14, '#22C55E');
+          px(b, 35, 28 + bob, 5, 14, '#22C55E');
+          // Magical Bow (left hand)
+          px(b, 10, 18 + bob, 3, 32, '#4ADE80');
+          px(b, 13, 15 + bob, 3, 5, '#86EFAC');
+          px(b, 13, 48 + bob, 3, 5, '#86EFAC');
+          px(b, 15, 18 + bob, 1, 32, '#DCFCE7'); // Bowstring
+          px(b, 8, 33 + bob, 10, 2, '#F2BF50'); // Glowing arrow
+        } else if (cls.id === 'dw') {
+          // DARK WIZARD: Dark violet robe, hood, ancient crystal staff
+          // Flowing dark robe
+          px(b, 18, 26 + bob, 20, 38, '#1E1B4B');
+          px(b, 20, 28 + bob, 16, 34, '#312E81');
+          px(b, 24, 28 + bob, 8, 34, '#4338CA');
+          px(b, 22, 42 + bob, 12, 3, '#F2BF50'); // Gold rune trim
+          // Hooded head
+          px(b, 20, 12 + bob, 16, 15, '#312E81');
+          px(b, 22, 14 + bob, 12, 11, '#1E1B4B');
+          px(b, 24, 17 + bob, 8, 7, '#0F172A');
+          px(b, 25, 19 + bob, 2, 2, '#80ACF5'); // Glowing arcane eyes
+          px(b, 29, 19 + bob, 2, 2, '#80ACF5');
+          // Sleeves
+          px(b, 14, 28 + bob, 6, 16, '#312E81');
+          px(b, 36, 28 + bob, 6, 16, '#312E81');
+          // Ancient Staff (right hand)
+          px(b, 41, 18 + bob, 3, 46, '#78350F');
+          px(b, 40, 14 + bob, 5, 6, '#F2BF50');
+          px(b, 41, 10 + bob + (pulse % 2), 3, 5, '#80ACF5'); // Floating crystal
+          px(b, 42, 11 + bob + (pulse % 2), 1, 3, '#E0F2FE');
+        } else if (cls.id === 'mg') {
+          // MAGIC GLADIATOR: Hybrid crimson/bronze armor, spiky hair, flaming sword
+          // Spiky hair
+          px(b, 22, 11 + bob, 12, 7, '#EA580C');
+          px(b, 20, 13 + bob, 3, 4, '#F97316');
+          px(b, 33, 13 + bob, 3, 4, '#F97316');
+          px(b, 23, 16 + bob, 10, 9, '#FDBA74');
+          px(b, 25, 19 + bob, 2, 2, '#7C2D12');
+          px(b, 29, 19 + bob, 2, 2, '#7C2D12');
+          // Hybrid Armor
+          px(b, 19, 26 + bob, 18, 24, '#7C2D12');
+          px(b, 21, 28 + bob, 14, 16, '#9A3412');
+          px(b, 25, 32 + bob, 6, 8, '#F97316');
+          px(b, 15, 25 + bob, 6, 8, '#B45309');
+          px(b, 35, 25 + bob, 6, 8, '#B45309');
+          // Boots
+          px(b, 21, 50, 6, 14, '#431407');
+          px(b, 29, 50, 6, 14, '#431407');
+          // Flaming Rune Sword
+          px(b, 40, 14 + bob, 4, 30, '#FDBA74');
+          px(b, 39, 12 + bob, 6, 10, pulse % 2 === 0 ? '#F97316' : '#FF5449'); // Flames
+          px(b, 37, 44 + bob, 10, 3, '#F2BF50');
+        } else if (cls.id === 'dl') {
+          // DARK LORD: Royal black armor, majestic crimson cape, dark sceptre
+          // Majestic Cape
+          px(b, 14, 24 + bob, 28, 38, '#450A0A');
+          px(b, 16, 26 + bob, 24, 34, '#7F1D1D');
+          // Royal Black Plate
+          px(b, 20, 27 + bob, 16, 24, '#18181B');
+          px(b, 22, 29 + bob, 12, 16, '#27272A');
+          px(b, 25, 33 + bob, 6, 8, '#DC2626');
+          px(b, 14, 24 + bob, 7, 9, '#27272A');
+          px(b, 35, 24 + bob, 7, 9, '#27272A');
+          px(b, 15, 23 + bob, 4, 2, '#F2BF50');
+          px(b, 37, 23 + bob, 4, 2, '#F2BF50');
+          // Crowned Helm
+          px(b, 22, 13 + bob, 12, 13, '#18181B');
+          px(b, 23, 10 + bob, 2, 4, '#F2BF50');
+          px(b, 27, 9 + bob, 2, 5, '#F2BF50');
+          px(b, 31, 10 + bob, 2, 4, '#F2BF50');
+          px(b, 25, 19 + bob, 2, 2, '#EF4444');
+          px(b, 29, 19 + bob, 2, 2, '#EF4444');
+          // Boots
+          px(b, 21, 51, 6, 13, '#09090B');
+          px(b, 29, 51, 6, 13, '#09090B');
+          // Dark Sceptre
+          px(b, 41, 20 + bob, 3, 44, '#3F3F46');
+          px(b, 39, 14 + bob, 7, 7, '#DC2626');
+          px(b, 41, 16 + bob, 3, 3, '#FCA5A5');
+        }
+
+        // Draw glowing 1px pixel outline around sprite when selected
+        if (isSelected) {
+          ctx.save();
+          ctx.globalAlpha = 0.85;
+          const offsets = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+          const glowCanvas = document.createElement('canvas');
+          glowCanvas.width = 56;
+          glowCanvas.height = 72;
+          const gctx = glowCanvas.getContext('2d');
+          gctx.drawImage(buf, 0, 0);
+          gctx.globalCompositeOperation = 'source-in';
+          gctx.fillStyle = cls.auraColor;
+          gctx.fillRect(0, 0, 56, 72);
+
+          offsets.forEach(([ox, oy]) => {
+            ctx.drawImage(glowCanvas, ox, oy);
+          });
+          ctx.restore();
+        }
+
+        // Draw sprite
+        if (dim) {
+          ctx.save();
+          ctx.globalAlpha = 0.7;
+          ctx.drawImage(buf, 0, 0);
+          ctx.restore();
+        } else {
+          ctx.drawImage(buf, 0, 0);
+        }
+
+        // Locked seal overlays on pedestals: Magical chains for MG, Ancient runes for DL
+        if (cls.id === 'mg') {
+          const chainColor = isSelected ? '#FDBA74' : '#94A3B8';
+          for (let i = 0; i < 6; i++) {
+            px(ctx, 14 + i * 5, 56 + (i % 2), 3, 2, chainColor);
+            px(ctx, 14 + i * 5, 62 - (i % 2), 3, 2, chainColor);
+          }
+          px(ctx, 25, 57, 6, 6, '#F97316');
+        } else if (cls.id === 'dl') {
+          const runeColor = isSelected ? '#FCA5A5' : '#DC2626';
+          px(ctx, 10, 58, 4, 4, runeColor);
+          px(ctx, 42, 58, 4, 4, runeColor);
+          px(ctx, 16, 61, 24, 1, runeColor);
+          px(ctx, 26, 56, 4, 6, '#C084FC');
+        }
+
+        // Animated class-colored pixel particles around selected character
+        if (isSelected) {
+          for (let p = 0; p < 6; p++) {
+            const py = 58 - ((tick * 2 + p * 11) % 48);
+            const pxPos = 14 + ((p * 7 + Math.sin(tick * 0.4 + p) * 4) % 28);
+            px(ctx, pxPos, py, 2, 2, p % 2 === 0 ? cls.auraColor : cls.auraSecondary);
+          }
+        }
+      }
+
+      // Ambient Sanctuary Particles
+      const ambientCanvas = document.getElementById('ambient-particles');
+      const actx = ambientCanvas.getContext('2d');
+      const motes = Array.from({ length: 34 }, (_, i) => ({
+        x: (i * 53) % 640,
+        y: (i * 37) % 360,
+        speed: 0.35 + (i % 4) * 0.2,
+        color: i % 3 === 0 ? '#F2BF50' : (i % 3 === 1 ? '#80ACF5' : '#C084FC')
+      }));
+
+      function renderLoop() {
+        tick++;
+        // Update ambient motes
+        actx.clearRect(0, 0, 640, 360);
+        motes.forEach((m, idx) => {
+          m.y -= m.speed;
+          if (m.y < 10) m.y = 350;
+          const xDrift = m.x + Math.sin(tick * 0.05 + idx) * 3;
+          actx.fillStyle = m.color;
+          actx.globalAlpha = 0.55 + Math.sin(tick * 0.08 + idx) * 0.3;
+          actx.fillRect(Math.round(xDrift), Math.round(m.y), 2, 2);
+        });
+        actx.globalAlpha = 1;
+
+        // Redraw all 5 character sprites every 6 ticks for crisp retro cadence
+        if (tick % 6 === 0) {
+          const frame = Math.floor(tick / 6);
+          CLASSES.forEach(cls => drawCharacter(cls, cls.id === selectedId, frame));
+        }
+
+        requestAnimationFrame(renderLoop);
+      }
+
+      function updateCamera(cls) {
+        if (window.innerWidth < 768) {
+          cameraStage.style.transform = 'scale(1.03) translate(0%, 0%)';
+        } else {
+          cameraStage.style.transform = `scale(${cls.camera.scale}) translate(${cls.camera.x}%, ${cls.camera.y}%)`;
+        }
+      }
+
+      function selectClass(id) {
+        const cls = CLASSES.find(c => c.id === id);
+        if (!cls) return;
+        selectedId = id;
+
+        // Camera focus pan/zoom
+        updateCamera(cls);
+
+        // Update Character Information Panel
+        infoName.textContent = cls.name;
+        infoSpec.textContent = cls.spec;
+        infoDesc.textContent = cls.desc;
+
+        if (cls.locked) {
+          infoBadgeAvailable.hidden = true;
+          infoBadgeLocked.hidden = false;
+          infoLockedText.textContent = `LEVEL ${cls.unlockLevel} REQUIRED`;
+
+          btnCreate.disabled = true;
+          btnCreate.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-xl py-gutter-sm md:py-gutter-md bg-dark-surface-container-high text-dark-on-surface-variant border-2 border-dark-outline-variant rounded-sm font-label text-label-lg uppercase tracking-wider opacity-80 cursor-not-allowed pixel-bevel';
+          btnCreateIcon.textContent = 'lock';
+          btnCreateLabel.textContent = `LOCKED — LEVEL ${cls.unlockLevel}`;
+        } else {
+          infoBadgeAvailable.hidden = false;
+          infoBadgeLocked.hidden = true;
+
+          btnCreate.disabled = false;
+          btnCreate.className = 'inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-xl py-gutter-sm md:py-gutter-md bg-dark-primary text-dark-on-primary border-2 border-accent rounded-sm font-label text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:brightness-110 active:translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent pixel-bevel';
+          btnCreateIcon.textContent = 'swords';
+          btnCreateLabel.textContent = 'CREATE CHARACTER';
+        }
+
+        // Highlight active pedestal tag
+        document.querySelectorAll('.char-slot').forEach(slot => {
+          const isMatch = slot.getAttribute('data-class-id') === id;
+          slot.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
+
+        // Immediate sprite redraw
+        const frame = Math.floor(tick / 6);
+        CLASSES.forEach(c => drawCharacter(c, c.id === selectedId, frame));
+      }
+
+      window.addEventListener('resize', () => {
+        const cls = CLASSES.find(c => c.id === selectedId);
+        if (cls) updateCamera(cls);
+      });
+
+      // Bind clicks on pedestals
+      document.querySelectorAll('.char-slot').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectClass(btn.getAttribute('data-class-id'));
+        });
+      });
+
+      // Prev / Next navigation
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        const idx = CLASSES.findIndex(c => c.id === selectedId);
+        const nextIdx = (idx - 1 + CLASSES.length) % CLASSES.length;
+        selectClass(CLASSES[nextIdx].id);
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        const idx = CLASSES.findIndex(c => c.id === selectedId);
+        const nextIdx = (idx + 1) % CLASSES.length;
+        selectClass(CLASSES[nextIdx].id);
+      });
+
+      // Keyboard arrow support
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          document.getElementById('btn-prev').click();
+        } else if (e.key === 'ArrowRight') {
+          document.getElementById('btn-next').click();
+        }
+      });
+
+      // CREATE CHARACTER click feedback
+      let toastTimer = null;
+      btnCreate.addEventListener('click', () => {
+        const cls = CLASSES.find(c => c.id === selectedId);
+        if (!cls || cls.locked) return;
+        realmToastText.textContent = `ENTERING THE CONTINENT OF MU AS ${cls.name}...`;
+        realmToast.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          realmToast.hidden = true;
+        }, 3200);
+      });
+
+      // Initialize
+      selectClass('dk');
+      renderLoop();
+    })();
+  </script>
+
+
+</body></html>
